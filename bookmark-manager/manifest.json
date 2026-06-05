@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "书签管理器 Pro",
+  "version": "3.0.0",
+  "description": "新标签页书签管理 · 卡片平铺 · 拖拽 · 搜索 · 查重 · 失效检测 · 星标 · 导入导出",
+  "permissions": [
+    "bookmarks",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

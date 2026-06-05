@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>书签管理器</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div id="app" class="list-view">
+  <header>
+    <div class="topbar">
+      <div class="logo"><span class="logo-icon">📑</span></div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="搜索书签… （/ 聚焦）" spellcheck="false">
+      </div>
+      <div class="top-actions">
+        <button id="starBtn" class="top-btn" title="星标视图">☆</button>
+        <button id="recentBtn" class="top-btn" title="最近添加">🕐</button>
+        <button id="darkModeBtn" class="top-btn" title="切换明暗">🌙</button>
+        <button id="shortcutsBtn" class="top-btn" title="快捷键">?</button>
+      </div>
+    </div>
+    <div id="toolbar">
+      <select id="sortSelect">
+        <option value="">默认</option>
+        <option value="name-asc">名称 ↑</option>
+        <option value="name-desc">名称 ↓</option>
+        <option value="date-desc">日期 ↓</option>
+        <option value="date-asc">日期 ↑</option>
+      </select>
+      <button id="expandAllBtn" class="tb-btn">展开</button>
+      <button id="collapseAllBtn" class="tb-btn">收起</button>
+      <span class="tb-sep"></span>
+      <button id="dedupBtn" class="tb-btn">查重</button>
+      <button id="checkLinksBtn" class="tb-btn">检测</button>
+      <button id="exportBtn" class="tb-btn">导出</button>
+      <button id="importBtn" class="tb-btn">导入</button>
+      <input type="file" id="importFile" accept=".json" style="display:none">
+      <span class="tb-sep"></span>
+      <button id="viewToggleBtn" class="tb-btn" title="切换视图">⊞</button>
+    </div>
+    <div id="resultBar" class="hidden"><span class="check-label">检测</span><span class="check-track"><span id="checkFill" class="check-fill"></span></span><span id="checkText" class="check-text"></span></div>
+  </header>
+
+  <div id="selectionBar" class="hidden">
+    <span id="selectionCount">已选 0 项</span>
+    <button id="batchStarBtn" disabled>⭐ 批量星标</button>
+    <button id="batchMoveBtn" disabled>📦 批量移动</button>
+    <button id="batchDeleteBtn" disabled>🗑️ 批量删除</button>
+    <button id="clearSelectionBtn">取消</button>
+  </div>
+
+  <div id="loading"><div class="spinner"></div><span>加载中…</span></div>
+  <div id="emptyState" class="hidden"><div class="empty-icon">📭</div><p id="emptyMsg">没有书签</p></div>
+  <div id="selectionRect"></div>
+  <div id="bookmarkTree"></div>
+  <div id="progressBar" class="hidden"><div id="progressFill"></div></div>
+  <div id="dragHint" class="hidden">🔄 拖到文件夹上移动</div>
+
+  <div id="contextMenu" class="context-menu hidden"></div>
+
+  <div id="moveModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header"><h3>📂 选择目标</h3><span id="closeModal" class="close-btn">&times;</span></div>
+      <div id="folderList"></div>
+      <div id="positionSection" class="hidden">
+        <div class="position-header">选择插入位置</div>
+        <div id="positionList"></div>
+      </div>
+      <button id="newFolderBtn" class="new-folder-btn">➕ 新建文件夹</button>
+      <div id="moveActions"><button id="cancelMoveBtn">取消</button><button id="confirmMoveBtn" class="primary" disabled>确认移动</button></div>
+    </div>
+  </div>
+
+  <div id="dedupModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header"><h3>🔁 重复书签</h3><span id="closeDedup" class="close-btn">&times;</span></div>
+      <div id="dedupList"></div>
+      <div id="dedupActions"><button id="selectAllDedup">全选</button><button id="deselectAllDedup">取消全选</button><button id="deleteSelectedDedup" class="danger" disabled>删除选中</button><button id="closeDedupBtn">关闭</button></div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-content confirm-box">
+      <div class="modal-header"><h3>⚠️ 确认删除</h3><span id="closeConfirm" class="close-btn">&times;</span></div>
+      <p id="confirmMsg">确定要删除吗？</p>
+      <div class="confirm-actions"><button id="cancelConfirmBtn">取消</button><button id="okConfirmBtn" class="danger">删除</button></div>
+    </div>
+  </div>
+
+  <div id="shortcutsModal" class="modal hidden">
+    <div class="modal-content" style="width:420px">
+      <div class="modal-header"><h3>⌨️ 快捷键</h3><span id="closeShortcuts" class="close-btn">&times;</span></div>
+      <div style="padding:8px 24px 20px;font-size:14px;line-height:2.2">
+        <div><kbd>Ctrl+A</kbd> 全选</div>
+        <div><kbd>Delete</kbd> 删除选中</div>
+        <div><kbd>Escape</kbd> 取消选择 / 关闭菜单</div>
+        <div><kbd>/</kbd> 聚焦搜索</div>
+        <div><kbd>Ctrl+Click</kbd> 多选</div>
+        <div><kbd>Shift+Click</kbd> 范围选</div>
+        <div><kbd>中键</kbd> 后台打开</div>
+        <div><kbd>?</kbd> 打开本面板</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
