@@ -1216,9 +1216,29 @@ function moveTileInDOM(id, targetFolderId) {
       targetGrid = createBookmarkGrid([]);
       targetBody.insertBefore(targetGrid, targetBody.firstChild);
     }
-    if (oldParentGrid) {
+    // Insert at correct position based on current tree state
+    const parentNode = findNodeById(globalBookmarkTree, targetFolderId);
+    if (parentNode && parentNode.children) {
+      const currentIdx = parentNode.children.findIndex(c => c.id === id);
+      if (currentIdx !== -1) {
+        let gridPos = 0;
+        for (let i = 0; i < currentIdx; i++) {
+          if (parentNode.children[i].url) gridPos++;
+        }
+        const refTile = targetGrid.children[gridPos];
+        if (refTile) {
+          targetGrid.insertBefore(tile, refTile);
+        } else {
+          targetGrid.appendChild(tile);
+        }
+      } else {
+        targetGrid.appendChild(tile);
+      }
+    } else {
       targetGrid.appendChild(tile);
-      if (oldParentGrid.children.length === 0) oldParentGrid.remove();
+    }
+    if (oldParentGrid && oldParentGrid !== targetGrid && oldParentGrid.children.length === 0) {
+      oldParentGrid.remove();
     }
     flipAnimate(tile);
     return true;
@@ -1331,9 +1351,9 @@ document.addEventListener('drop', (e) => {
     if (ids.length === 0) { showToast('已在目标文件夹中'); onGlobalDragEnd(); return; }
   }
 
-  // Calculate target index for same-folder reorder
+  // Calculate target index for drop position
   let targetIndex;
-  if (isSameParent && targetNode && targetNode.children) {
+  if (targetNode && targetNode.children) {
     const children = targetNode.children;
     // Try to find which child the cursor is over
     const dropTile = e.target.closest('.bookmark-tile');
